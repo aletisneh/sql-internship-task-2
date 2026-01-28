@@ -1,0 +1,31 @@
+-- Task 2: Data Types, Constraints & Table Design (SQLite)
+
+CREATE TABLE students (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    email TEXT UNIQUE NOT NULL,
+    age INTEGER NOT NULL,
+    date_of_birth DATE
+);
+
+INSERT INTO students (id, name, email, age, date_of_birth) VALUES
+(1, 'Rahul Sharma', 'rahul@gmail.com', 21, '2003-05-14'),
+(2, 'Sneha Reddy', 'sneha@gmail.com', 20, '2004-02-10'),
+(3, 'Amit Kumar', 'amit@gmail.com', 22, '2002-08-21');
+
+-- Intentional error to test UNIQUE constraint
+INSERT INTO students (id, name, email, age) VALUES
+(4, 'Duplicate Email', 'rahul@gmail.com', 23);
+
+SELECT * FROM students;
+
+ALTER TABLE students
+ADD COLUMN phone TEXT;
+
+ALTER TABLE students
+RENAME COLUMN phone TO phone_number;
+
+ALTER TABLE students
+DROP COLUMN age;
+
+SELECT * FROM students;
